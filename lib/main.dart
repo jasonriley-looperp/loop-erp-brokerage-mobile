@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'theme/app_theme.dart';
 import 'screens/dashboard/dashboard_screen.dart';
 import 'screens/brokerage/brokerage_list_screen.dart';
@@ -9,8 +10,13 @@ import 'screens/booking/booking_screen.dart';
 import 'screens/freight/freight_screen.dart';
 import 'screens/container/container_screen.dart';
 
-void main() {
-  runApp(const LoopBrokerageApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    const ProviderScope(
+      child: LoopBrokerageApp(),
+    ),
+  );
 }
 
 class LoopBrokerageApp extends StatelessWidget {

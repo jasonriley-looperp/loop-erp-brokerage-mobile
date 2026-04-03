@@ -485,6 +485,7 @@ class _TransactionsTab extends StatelessWidget {
       case TransactionStatus.pending:
         return AppTheme.textSecondary;
       case TransactionStatus.confirmed:
+      case TransactionStatus.partiallyFulfilled:
         return AppTheme.statusOpen;
       case TransactionStatus.invoiced:
         return AppTheme.statusInProgress;
