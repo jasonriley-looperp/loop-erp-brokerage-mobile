@@ -3,7 +3,7 @@ import 'package:path/path.dart';
 
 class DatabaseHelper {
   static const _dbName = 'loop_erp_brokerage.db';
-  static const _dbVersion = 1;
+  static const _dbVersion = 2;
 
   DatabaseHelper._();
   static final DatabaseHelper instance = DatabaseHelper._();
@@ -22,8 +22,15 @@ class DatabaseHelper {
       path,
       version: _dbVersion,
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
       onConfigure: (db) async => db.execute('PRAGMA foreign_keys = ON'),
     );
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('ALTER TABLE brokerages ADD COLUMN booking_id TEXT');
+    }
   }
 
   Future<void> _onCreate(Database db, int version) async {
@@ -103,6 +110,7 @@ class DatabaseHelper {
       hs_schedule_b_codes TEXT,
       certificate_of_origin INTEGER DEFAULT 0,
       documentation_status TEXT,
+      booking_id TEXT,
       sales_estimated REAL,
       purchases_estimated REAL,
       freight_estimated REAL,

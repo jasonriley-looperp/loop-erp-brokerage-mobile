@@ -122,6 +122,9 @@ class Brokerage {
   final int? approxContainers;
   final String? hsScheduleBCodes;
 
+  // Booking
+  final String? bookingId;
+
   // Documentation
   final bool certificateOfOrigin;
   final String? documentationStatus;
@@ -200,6 +203,7 @@ class Brokerage {
     this.salesUom,
     this.approxContainers,
     this.hsScheduleBCodes,
+    this.bookingId,
     this.certificateOfOrigin = false,
     this.documentationStatus,
     this.salesEstimated,
@@ -301,6 +305,7 @@ class Brokerage {
     String? salesUom,
     int? approxContainers,
     String? hsScheduleBCodes,
+    String? bookingId,
     bool? certificateOfOrigin,
     String? documentationStatus,
     double? salesEstimated,
@@ -370,6 +375,7 @@ class Brokerage {
       salesUom: salesUom ?? this.salesUom,
       approxContainers: approxContainers ?? this.approxContainers,
       hsScheduleBCodes: hsScheduleBCodes ?? this.hsScheduleBCodes,
+      bookingId: bookingId ?? this.bookingId,
       certificateOfOrigin: certificateOfOrigin ?? this.certificateOfOrigin,
       documentationStatus: documentationStatus ?? this.documentationStatus,
       salesEstimated: salesEstimated ?? this.salesEstimated,
@@ -444,6 +450,7 @@ class Brokerage {
       'sales_uom': salesUom,
       'approx_containers': approxContainers,
       'hs_schedule_b_codes': hsScheduleBCodes,
+      'booking_id': bookingId,
       'certificate_of_origin': certificateOfOrigin ? 1 : 0,
       'documentation_status': documentationStatus,
       'sales_estimated': salesEstimated,
@@ -544,6 +551,7 @@ class Brokerage {
       salesUom: map['sales_uom'] as String?,
       approxContainers: map['approx_containers'] as int?,
       hsScheduleBCodes: map['hs_schedule_b_codes'] as String?,
+      bookingId: map['booking_id'] as String?,
       certificateOfOrigin: map['certificate_of_origin'] == 1,
       documentationStatus: map['documentation_status'] as String?,
       salesEstimated: (map['sales_estimated'] as num?)?.toDouble(),

@@ -43,20 +43,8 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
 
-  final List<_NavItem> _primaryNav = const [
-    _NavItem(label: 'Dashboard', icon: Icons.dashboard_outlined, activeIcon: Icons.dashboard),
-    _NavItem(label: 'Brokerage', icon: Icons.swap_horiz_outlined, activeIcon: Icons.swap_horiz),
-    _NavItem(label: 'Quotes', icon: Icons.request_quote_outlined, activeIcon: Icons.request_quote),
-    _NavItem(label: 'Sales', icon: Icons.trending_up_outlined, activeIcon: Icons.trending_up),
-    _NavItem(label: 'Purchases', icon: Icons.shopping_cart_outlined, activeIcon: Icons.shopping_cart),
-  ];
-
-  final List<_NavItem> _secondaryNav = const [
-    _NavItem(label: 'Booking', icon: Icons.directions_boat_outlined, activeIcon: Icons.directions_boat),
-    _NavItem(label: 'Freight', icon: Icons.local_shipping_outlined, activeIcon: Icons.local_shipping),
-    _NavItem(label: 'Container', icon: Icons.inventory_2_outlined, activeIcon: Icons.inventory_2),
-  ];
-
+  // Screens: 0=Dashboard, 1=Brokerage, 2=Quotes, 3=Sales, 4=Purchases,
+  //          5=Booking, 6=Freight, 7=Container
   final List<Widget> _screens = const [
     DashboardScreen(),
     BrokerageListScreen(),
@@ -68,7 +56,15 @@ class _MainShellState extends State<MainShell> {
     ContainerScreen(),
   ];
 
-  bool get _isSecondarySelected => _selectedIndex >= 5;
+  final List<_NavItem> _secondaryNav = const [
+    _NavItem(label: 'Sales', icon: Icons.trending_up_outlined, activeIcon: Icons.trending_up),
+    _NavItem(label: 'Purchases', icon: Icons.shopping_cart_outlined, activeIcon: Icons.shopping_cart),
+    _NavItem(label: 'Booking', icon: Icons.directions_boat_outlined, activeIcon: Icons.directions_boat),
+    _NavItem(label: 'Freight', icon: Icons.local_shipping_outlined, activeIcon: Icons.local_shipping),
+    _NavItem(label: 'Container', icon: Icons.inventory_2_outlined, activeIcon: Icons.inventory_2),
+  ];
+
+  bool get _isSecondarySelected => _selectedIndex >= 3;
 
   @override
   Widget build(BuildContext context) {
@@ -86,22 +82,40 @@ class _MainShellState extends State<MainShell> {
 
   Widget _buildPrimaryNav() {
     return BottomNavigationBar(
-      currentIndex: _isSecondarySelected ? 0 : _selectedIndex,
+      currentIndex: _isSecondarySelected ? 3 : _selectedIndex,
       onTap: (i) {
-        if (i == 4) {
-          setState(() => _selectedIndex = 5);
-          return;
+        if (i == 0) {
+          setState(() => _selectedIndex = 0);
+        } else if (i == 1) {
+          setState(() => _selectedIndex = 1);
+        } else if (i == 2) {
+          setState(() => _selectedIndex = 2);
+        } else if (i == 3) {
+          // More — if already in secondary, keep current; else set to 3
+          if (!_isSecondarySelected) {
+            setState(() => _selectedIndex = 3);
+          }
         }
-        setState(() => _selectedIndex = i);
       },
-      items: [
-        ..._primaryNav.take(4).map((n) => BottomNavigationBarItem(
-              icon: Icon(n.icon),
-              activeIcon: Icon(n.activeIcon),
-              label: n.label,
-            )),
+      items: const [
         BottomNavigationBarItem(
-          icon: Icon(_isSecondarySelected ? Icons.more_horiz : Icons.more_horiz_outlined),
+          icon: Icon(Icons.dashboard_outlined),
+          activeIcon: Icon(Icons.dashboard),
+          label: 'Dashboard',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.swap_horiz_outlined),
+          activeIcon: Icon(Icons.swap_horiz),
+          label: 'Brokerage',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.request_quote_outlined),
+          activeIcon: Icon(Icons.request_quote),
+          label: 'Quotes',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.more_horiz_outlined),
+          activeIcon: Icon(Icons.more_horiz),
           label: 'More',
         ),
       ],
@@ -117,7 +131,7 @@ class _MainShellState extends State<MainShell> {
       child: Row(
         children: List.generate(_secondaryNav.length, (i) {
           final item = _secondaryNav[i];
-          final actualIndex = i + 5;
+          final actualIndex = i + 3;
           final isSelected = _selectedIndex == actualIndex;
           return Expanded(
             child: InkWell(

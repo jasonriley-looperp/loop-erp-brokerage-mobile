@@ -41,9 +41,17 @@ class BookingDetailScreen extends StatelessWidget {
             _Section(title: 'BOOKING DETAILS', children: [
               _Field(label: 'Booking ID', value: bk.name),
               _Field(label: 'Booking Number', value: bk.bookingNumber),
-              _Field(label: 'Brokerage', value: bk.brokerageId != null ? '#${bk.brokerageId}' : null),
               _Field(label: 'Status', value: bk.status.label),
               _Field(label: 'Carrier', value: bk.carrier, isLast: true),
+            ]),
+            _Section(title: 'ATTACHED DEALS', children: [
+              ListTile(
+                leading: const Icon(Icons.swap_horiz, color: AppTheme.primary),
+                title: const Text('Brokerage Deals', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                subtitle: const Text('Tap to view deals using this booking', style: TextStyle(fontSize: 12)),
+                trailing: const Icon(Icons.chevron_right, size: 18),
+                onTap: () {},
+              ),
             ]),
             _Section(title: 'VESSEL & VOYAGE', children: [
               _Field(label: 'Mode of Transportation', value: bk.modeOfTransportation),

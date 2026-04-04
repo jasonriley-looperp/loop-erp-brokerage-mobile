@@ -220,3 +220,9 @@ final brokerageTransactionsProvider = StateNotifierProvider.family<
   (ref, brokerageId) => BrokerageTransactionsNotifier(
       ref.watch(brokerageRepositoryProvider), brokerageId),
 );
+
+// ── Booking Lookup ────────────────────────────────────────────────────────────
+final bookingByIdProvider = FutureProvider.family<Map<String, dynamic>?, String>((ref, id) async {
+  final db = ref.watch(databaseHelperProvider);
+  return db.queryById('bookings', id);
+});
